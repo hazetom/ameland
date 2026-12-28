@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { foutTekst, useApp } from '../appstand'
-import { AgendaFout, isVrij, optieKan, optieTot, OPTIE_DAGEN } from '../kern/boekingen'
-import { type Datum, dm, kleinste, label, nachten, plus, verschil } from '../kern/datum'
+import { AgendaFout, isVrij, optieKan, optieTot, OPTIE_DAGEN, vertrekNa } from '../kern/boekingen'
+import { type Datum, dm, grootste, kleinste, label, nachten, plus, verschil } from '../kern/datum'
 import { SEIZOEN } from '../kern/gegevens'
+import { DagKiezer } from '../onderdelen/DagKiezer'
 import { Icoon } from '../onderdelen/Icoon'
 import { NaamVeld, Titelbalk } from '../onderdelen/Klein'
 import { Fles } from '../onderdelen/Tekeningen'
@@ -23,6 +24,8 @@ export function Formulier({ route }: { route: Extract<Route, { scherm: 'formulie
   const [naamFout, zetNaamFout] = useState(false)
   const [fout, zetFout] = useState<unknown>(null)
   const [bezig, zetBezig] = useState(false)
+  /** Welke dag je in het kalendertje kiest, en in welke maand dat opent. */
+  const [kiest, zetKiest] = useState<{ dag: 'van' | 'tot'; maand: string } | null>(null)
 
   const magOptie = optieKan(van, nu.datum)
   const optie = wilOptie && magOptie
@@ -37,6 +40,7 @@ export function Formulier({ route }: { route: Extract<Route, { scherm: 'formulie
     minTot: plus(tot, -1) > van && (!isBinnen || plus(tot, -1) > nu.datum),
     plusTot: past(van, plus(tot, 1)),
   }
+  const volgende = anderen.find((b) => b.van > van)
   const einde = optieTot(van, oud?.optieSinds ?? nu.datum)
   const post = g.post.filter((p) => !p.afOp)
 
@@ -73,6 +77,22 @@ export function Formulier({ route }: { route: Extract<Route, { scherm: 'formulie
     </button>
   )
 
+  const Dag = ({ soort, vast }: { soort: 'van' | 'tot'; vast?: boolean }) => {
+    const d = soort === 'van' ? van : tot, naam = soort === 'van' ? 'Aankomst' : 'Vertrek'
+    return (
+      <span className="dagtekst">
+        <span className="alleen-lezer" aria-live="polite">{naam} {label(d)}</span>
+        {vast ? (
+          <span aria-hidden="true"><span className="sub">{naam}</span><strong>{label(d)}</strong></span>
+        ) : (
+          <button type="button" aria-label={`${naam} ${label(d)}, andere dag kiezen`} onClick={() => zetKiest({ dag: soort, maand: d.slice(0, 7) })}>
+            <span className="sub">{naam}</span><strong>{label(d)}</strong>
+          </button>
+        )}
+      </span>
+    )
+  }
+
   return (
     <>
       <Titelbalk titel={oud ? 'Boeking aanpassen' : 'Jullie boeking'} naar="de kalender" terug={{ scherm: 'boeken' }} />
@@ -95,14 +115,14 @@ export function Formulier({ route }: { route: Extract<Route, { scherm: 'formulie
             <h2>Wanneer?</h2>
             <div className="wanneer-vak">
               <span className="zee"><Icoon naam="boot" maat={26} dik={1.9} /></span>
-              <span className="dagtekst" aria-live="polite"><span className="sub">Aankomst</span><strong>{label(van)}</strong></span>
+              {Dag({ soort: 'van', vast: isBinnen })}
               <span className="stappers">
                 {Stap({ doe: () => zetVan(plus(van, -1)), mag: kan.minVan, tekst: 'Een dag eerder aankomen', icoon: 'min' })}
                 {Stap({ doe: () => zetVan(plus(van, 1)), mag: kan.plusVan, tekst: 'Een dag later aankomen', icoon: 'plus' })}
               </span>
               <span className="stippels" /><span className="nachten">{nachten(verschil(van, tot))}</span><span />
               <span className="zee"><Icoon naam="caravan" maat={26} dik={1.9} /></span>
-              <span className="dagtekst" aria-live="polite"><span className="sub">Vertrek</span><strong>{label(tot)}</strong></span>
+              {Dag({ soort: 'tot' })}
               <span className="stappers">
                 {Stap({ doe: () => zetTot(plus(tot, -1)), mag: kan.minTot, tekst: 'Een dag eerder vertrekken', icoon: 'min' })}
                 {Stap({ doe: () => zetTot(plus(tot, 1)), mag: kan.plusTot, tekst: 'Een dag later vertrekken', icoon: 'plus' })}
@@ -161,6 +181,28 @@ export function Formulier({ route }: { route: Extract<Route, { scherm: 'formulie
           </button>
         </form>
       </div>
+      {kiest?.dag === 'van' && (
+        <DagKiezer
+          key="van" titel="Wanneer kom je?" begin={kiest.maand} vanaf={grootste(vanaf, nu.datum)} bezet={anderen} van={van}
+          mag={(d) => past(d, plus(d, 1))} klaar="Laat maar zo" sluit={() => zetKiest(null)}
+          kies={(d) => {
+            zetVan(d)
+            zetTot(vertrekNa(anderen, d, { van, tot }, nu.datum, vanaf))
+            zetKiest({ dag: 'tot', maand: d.slice(0, 7) })
+          }}
+        />
+      )}
+      {kiest?.dag === 'tot' && (
+        <DagKiezer
+          key="tot" titel="En wanneer ga je weer?" begin={kiest.maand} vanaf={grootste(van, nu.datum)} bezet={anderen} van={van} tot={tot}
+          mag={(d) => d > van && past(van, d)} klaar={`Klaar, ${nachten(verschil(van, tot))}`} sluit={() => zetKiest(null)}
+          uitleg={`Je komt ${label(van)}. ${volgende ? `Uiterlijk ${label(volgende.van)} weer weg, dan komt ${volgende.naam}.` : ''}`}
+          kies={(d) => {
+            zetTot(d)
+            zetKiest(null)
+          }}
+        />
+      )}
     </>
   )
 }

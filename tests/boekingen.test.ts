@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   type Agenda, AgendaFout, type NieuweBoeking, actieve, isVrij, opgeruimd, optieTot, overlapt,
-  prullenbak, regels, verwijder, vervaltOp, voegToe, wijzig, zetTerug,
+  prullenbak, regels, vertrekNa, verwijder, vervaltOp, voegToe, wijzig, zetTerug,
 } from '../src/kern/boekingen'
 
 const VANDAAG = '2027-07-01'
@@ -123,5 +123,18 @@ describe('aanpassen, verwijderen en terughalen', () => {
     const weg = verwijder(a, 'b0', VANDAAG)
     expect(opgeruimd(weg, '2027-07-31').boekingen).toHaveLength(2)
     expect(opgeruimd(weg, '2027-08-01').boekingen).toHaveLength(1)
+  })
+})
+
+describe('vertrekdag na een andere aankomstdag', () => {
+  const bezet = actieve(met(nieuw('2027-07-10', '2027-07-15')), VANDAAG)
+  it.each([
+    ['de oude vertrekdag past nog', '2027-07-20', '2027-07-18', '2027-07-25', '2027-07-25'],
+    ['later dan het oude vertrek: evenveel nachten', '2027-08-03', '2027-07-18', '2027-07-25', '2027-08-10'],
+    ['er zit een boeking tussen: evenveel nachten', '2027-07-02', '2027-07-18', '2027-07-22', '2027-07-06'],
+    ['tot de volgende boeking als er minder vrij is', '2027-07-08', '2027-07-18', '2027-07-25', '2027-07-10'],
+    ['tot het einde van het seizoen', '2027-10-30', '2027-07-18', '2027-07-25', '2027-10-31'],
+  ])('%s', (_, van, oudVan, oudTot, verwacht) => {
+    expect(vertrekNa(bezet, van, { van: oudVan, tot: oudTot }, VANDAAG)).toBe(verwacht)
   })
 })

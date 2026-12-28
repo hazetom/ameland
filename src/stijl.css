@@ -237,6 +237,8 @@ textarea.invoer { height: auto; min-height: 104px; padding: 12px 14px; line-heig
 .wanneer-vak .dagtekst { line-height: 1.25; }
 .wanneer-vak .dagtekst strong { font-size: 20px; }
 .wanneer-vak .dagtekst .sub { display: block; }
+.dagtekst button { border: 0; padding: 0; background: none; text-align: left; min-height: 48px; min-width: 100%; }
+.dagtekst button strong { text-decoration: underline; text-decoration-color: var(--zee); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .wanneer-vak .stippels { height: 26px; width: 2px; margin-left: 12px; background-image: radial-gradient(circle, #6e9aa8 1px, transparent 1.3px); background-size: 2px 6px; }
 .wanneer-vak .nachten { font-size: 14px; font-weight: 600; color: var(--zee); }
 .stappers { display: flex; gap: 8px; }
@@ -370,6 +372,19 @@ dialog.kieslijst { padding-bottom: 8px; }
 }
 .toast button { flex: none; min-height: 44px; border: 0; border-radius: 10px; background: #fff; color: var(--inkt); font-weight: 700; padding: 0 14px; }
 .toast button:focus-visible { outline-color: var(--oker); }
+
+/* Een dag kiezen */
+.maanden { display: grid; grid-template-columns: repeat(auto-fit, minmax(36px, 1fr)); gap: 2px; margin-bottom: 8px; background: var(--mist); border-radius: 12px; }
+.maanden button { height: 44px; border: 0; border-radius: 12px; padding: 0; background: none; font-size: 14px; font-weight: 600; }
+.maanden button[aria-pressed='true'] { background: var(--zee); color: #fff; }
+.maanden button:disabled { color: var(--bleek); cursor: default; }
+/* Altijd plek voor zes weken, zodat de knop niet verspringt. */
+.dagkiezer .dagen { --rh: 44px; --bol: 36px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: var(--rh); min-height: calc(6 * var(--rh)); align-content: start; }
+.dagkiezer .dag { border-bottom: 0; background-position: 0 4px; padding-top: 4px; }
+.dagkiezer .dag span { border-radius: 18px; }
+.dagkiezer .dag:disabled { cursor: default; }
+.dagkiezer .dag.vol span { text-decoration: line-through; }
+.dagkiezer .sub { min-height: 21px; margin: 2px 0 10px; }
 
 /* Caravan */
 .held.binnen img { object-position: 50% 78%; }

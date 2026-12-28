@@ -60,6 +60,17 @@ export const isVrij = (bezet: Boeking[], van: Datum, tot: Datum, vandaag: Datum,
   tot > van &&
   !bezet.some((b) => overlapt(b, { van, tot }))
 
+/**
+ * De vertrekdag na het kiezen van een andere aankomstdag. Past de oude nog, dan blijft die staan.
+ * Anders blijft het aantal nachten gelijk, of zoveel als er vrij zijn.
+ */
+export function vertrekNa(bezet: Boeking[], van: Datum, oud: { van: Datum; tot: Datum }, vandaag: Datum, vanaf: Datum = SEIZOEN.van): Datum {
+  if (isVrij(bezet, van, oud.tot, vandaag, vanaf)) return oud.tot
+  let n = verschil(oud.van, oud.tot)
+  while (n > 1 && !isVrij(bezet, van, plus(van, n), vandaag, vanaf)) n--
+  return plus(van, n)
+}
+
 /** De boeking die de nacht van deze dag bezet houdt. */
 export const opNacht = (bezet: Boeking[], d: Datum): Boeking | undefined =>
   bezet.find((b) => d >= b.van && d < b.tot)

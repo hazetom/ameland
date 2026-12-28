@@ -1,9 +1,10 @@
+import binnen from '../../fotos/caravan.jpg'
 import { foutTekst, useApp } from '../appstand'
 import { dm, verschil } from '../kern/datum'
 import { BEWAAR_DAGEN } from '../kern/boekingen'
 import { Icoon } from '../onderdelen/Icoon'
 import { BRIEFJES, Terughalen } from '../onderdelen/Klein'
-import { Strand } from '../onderdelen/Tekeningen'
+import { HeldGolf, Strand } from '../onderdelen/Tekeningen'
 import { HONDEN, type Punt } from '../opslag/soorten'
 import { onthoud, useToestel } from '../opslag/toestel'
 import { ga } from '../route'
@@ -24,9 +25,10 @@ export function Caravan() {
 
   return (
     <div className="rol">
-      <div className="strand">
-        <Strand aantal={open.length} />
-        <h1 className="kop1" tabIndex={-1}>De caravan</h1>
+      <div className={`held binnen ${open.length ? 'met-strand' : ''}`}>
+        <img src={binnen} alt="Door de open deuren kijk je de caravan in: een bank, twee stoelen en een lamp" />
+        {open.length ? <Strand aantal={open.length} /> : <HeldGolf />}
+        <h1 className="stand" tabIndex={-1}>De caravan</h1>
       </div>
       <div className="caravan">
         <section>

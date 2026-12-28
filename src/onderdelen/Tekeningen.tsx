@@ -94,24 +94,31 @@ export function Tafereel({ hoogte, water, golven: [g1, g2], bootX, zon, zonDeel,
   )
 }
 
-const FLESSEN = [
-  [18, 122, -8], [112, 150, 7], [206, 120, -4], [296, 142, -13], [24, 168, 3], [208, 172, -5],
-] as const
-
-/** Het strand met een flesje voor elk open briefje. */
-export const Strand = ({ aantal }: { aantal: number }) => (
-  <svg
-    width="390" height="214" viewBox="0 0 390 214" role="img"
-    aria-label={aantal === 0 ? 'Een leeg strand' : `${aantal} ${aantal === 1 ? 'flesje met een briefje' : 'flesjes met briefjes'} op het strand`}
-  >
-    <rect width="390" height="214" fill="#F3E9D2" />
-    <path d="M0 0H390V72C340 86 300 68 240 78S130 96 80 82 20 78 0 88Z" fill="#8DBAC6" />
-    <path d="M0 88C20 78 30 68 80 82S180 88 240 78 340 86 390 72V82C340 96 300 78 240 88S130 106 80 92 20 88 0 98Z" fill="#FFFFFF" />
-    <path d="M0 98C20 88 30 82 80 92S180 98 240 88 340 96 390 82V98C330 112 300 94 240 104S130 120 80 110 20 106 0 114Z" fill="#E2D2AE" />
-    {FLESSEN.map(([x, y, r], i) => (
-      <g key={i} className="fles" opacity={i < aantal ? 1 : 0} transform={`translate(${x} ${y}) rotate(${r}) scale(1.25)`}>
-        <Fles vulling="#DDECEC" rand={1.5} etiket={1.1} />
-      </g>
-    ))}
+/** De golf onderaan de foto bovenin een scherm: een rand zand en dan wit. */
+export const HeldGolf = () => (
+  <svg height="40" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 18C60 2 120 4 190 16S330 32 390 8V40H0Z" fill="#F3E9D2" />
+    <path d="M0 28C60 12 120 14 190 26S330 40 390 18V40H0Z" fill="#FFFFFF" />
   </svg>
 )
+
+const FLESSEN = [[22, 56, -8], [150, 60, 10], [282, 50, -14], [84, 98, 14], [206, 100, -10], [302, 106, 6]] as const
+/** Het strand onder de foto, met voor elk briefje een flesje. */
+export const Strand = ({ aantal }: { aantal: number }) => {
+  const hoogte = aantal > 3 ? 154 : 112
+  return (
+    <svg
+      viewBox={`0 0 390 ${hoogte}`} role="img"
+      aria-label={`${aantal} ${aantal === 1 ? 'flesje met een briefje' : 'flesjes met briefjes'} op het strand`}
+    >
+      <path d="M0 18C60 2 120 4 190 16S330 32 390 8V160H0Z" fill="#FFFFFF" />
+      <path d="M0 24C60 8 120 10 190 22S330 38 390 14V160H0Z" fill="#E2D2AE" />
+      <path d="M0 34C60 18 120 20 190 32S330 48 390 24V160H0Z" fill="#F3E9D2" />
+      {FLESSEN.slice(0, aantal).map(([x, y, r], i) => (
+        <g key={i} className="fles" transform={`translate(${x} ${y}) rotate(${r}) scale(1.15)`}>
+          <Fles vulling="#DDECEC" rand={1.5} etiket={1.1} />
+        </g>
+      ))}
+    </svg>
+  )
+}

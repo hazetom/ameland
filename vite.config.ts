@@ -25,7 +25,8 @@ export default defineConfig(({ command }) => ({
         icons: [
           { src: 'icoon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icoon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icoon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          // Android knipt dit icoon rond, dus alles staat daarin dichter bij het midden.
+          { src: 'icoon-rond-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
     }),

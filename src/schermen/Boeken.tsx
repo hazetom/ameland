@@ -7,7 +7,7 @@ import { SEIZOEN } from '../kern/gegevens'
 import { binnenSeizoen } from '../kern/seizoen'
 import { Icoon } from '../onderdelen/Icoon'
 import { Terughalen } from '../onderdelen/Klein'
-import { Boot } from '../onderdelen/Tekeningen'
+import { Boot, HeldGolf } from '../onderdelen/Tekeningen'
 import { useToestel } from '../opslag/toestel'
 import { ga } from '../route'
 import { Kalender } from './Kalender'
@@ -82,10 +82,7 @@ export function Boeken() {
       <div className="rol">
         <div className="held">
           <img src={held} alt="De witte caravan met openstaande deuren, tafel en stoelen op het houten terras" />
-          <svg height="40" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 18C60 2 120 4 190 16S330 32 390 8V40H0Z" fill="#F3E9D2" />
-            <path d="M0 28C60 12 120 14 190 26S330 40 390 18V40H0Z" fill="#FFFFFF" />
-          </svg>
+          <HeldGolf />
           <Stand />
         </div>
         <Kalender

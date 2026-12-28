@@ -10,13 +10,24 @@
   },
   "openingstijdenNagekeken": "2026-12-28",
   "openingstijden": [
+    {
+      "naam": "Jumbo in Nes",
+      "status": "gecontroleerd",
+      "bron": "http://www.superinnes.nl/",
+      "perioden": [
+        { "van": "2026-12-31", "tot": "2026-12-31", "blokken": [["08:30", "16:30"]] },
+        { "van": "2027-01-01", "tot": "2027-01-01", "blokken": [] },
+        { "van": "2026-12-28", "tot": "2027-12-31", "dagen": ["ma", "di", "wo", "do", "vr"], "blokken": [["08:30", "18:00"]] },
+        { "van": "2026-12-28", "tot": "2027-12-31", "dagen": ["za"], "blokken": [["08:30", "17:00"]] }
+      ]
+    },
     { "naam": "Supermarkt op de camping", "status": "tijden van 2026, voor 2027 nog controleren", "bron": "https://www.supermarkt-ameland.nl/", "perioden": [
       { "van": "2027-03-25", "tot": "2027-05-05", "blokken": [["08:00", "20:00"]] },
       { "van": "2027-05-06", "tot": "2027-08-31", "blokken": [["08:00", "22:00"]] },
       { "van": "2027-09-01", "tot": "2027-10-31", "blokken": [["08:00", "20:00"]] } ] },
     { "naam": "Fietsverhuur Kiewiet", "status": "jaartal staat niet bij de bron, nog controleren", "bron": "https://fietsenopameland.nl/verhuurpunten.php", "perioden": [
       { "van": "2027-03-30", "tot": "2027-09-19", "blokken": [["09:00", "12:00"], ["13:00", "18:00"]] } ] },
-    { "naam": "Receptie", "status": "een andere pagina noemt 8.30 uur, nog controleren", "bron": "https://www.campingduinoordameland.com/frequently-asked-questions", "perioden": [
+    { "naam": "Receptie van de camping", "status": "een andere pagina noemt 8.30 uur, nog controleren", "bron": "https://www.campingduinoordameland.com/frequently-asked-questions", "perioden": [
       { "van": "2027-04-01", "tot": "2027-10-31", "blokken": [["09:00", "17:00"]] } ] }
   ],
   "evenementen": [

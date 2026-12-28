@@ -15,7 +15,7 @@ export function Vertrekdag() {
   }
   return (
     <Venster titel="Goede reis naar huis!" sluit={() => klaar()}>
-      <p>Wil je nog iets achterlaten voor de volgende gast?</p>
+      <p>Was het leuk? Laat nog iets achter voor wie na jullie komt.</p>
       <div className="stapel">
         <button type="button" className="knop" onClick={() => klaar({ scherm: 'foto' })}>Een foto in het gastenboek</button>
         <button type="button" className="knop rand" onClick={() => klaar({ scherm: 'briefje' })}>Een briefje in een fles</button>

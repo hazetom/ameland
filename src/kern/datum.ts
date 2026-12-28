@@ -31,6 +31,8 @@ export const MAANDEN = [
 
 export type Weekdag = (typeof WD)[number]
 export const wd = (d: Datum): Weekdag => WD[weekdag(d)]!
+/** maandag */
+export const wdLang = (d: Datum): string => WD_LANG[weekdag(d)]!
 /** sept */
 export const maandKort = (d: Datum): string => MND[maand(d) - 1]!
 /** 9 juli */

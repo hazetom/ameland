@@ -4,11 +4,12 @@ import { PROEF } from './instellingen'
 import { actieve, type Boeking } from './kern/boekingen'
 import { type Moment, moment } from './kern/datum'
 import { leesCode } from './kern/familiecode'
+import { bewaarCodeInAdres } from './iphone'
 import { Icoon, type IcoonNaam } from './onderdelen/Icoon'
 import { browserKluis } from './opslag/browserkluis'
 import { proefOpslag } from './opslag/proef'
 import { proefNu, proefStand } from './opslag/proefstand'
-import type { Gegevens } from './opslag/soorten'
+import type { Gegevens, Opslag, VolgFout } from './opslag/soorten'
 import { onthoud, useToestel } from './opslag/toestel'
 import { ga, TAB, useRoute } from './route'
 import { deelMet, DeelVenster } from './onderdelen/Delen'
@@ -24,17 +25,55 @@ import { Geboekt } from './schermen/Geboekt'
 import { Info } from './schermen/Info'
 import { LijstjesAanpassen } from './schermen/LijstjesAanpassen'
 import { Vertrekdag } from './schermen/Vertrekdag'
+import { Wachten } from './schermen/Wachten'
 
 const nuKlok = (): Moment => moment(PROEF ? proefNu() : new Date())
-const opslag = proefOpslag(browserKluis, {
-  vandaag: () => nuKlok().datum,
-  offline: () => proefStand().offline || !navigator.onLine,
-  anderWasEerder: () => proefStand().anderWasEerder,
-})
+const vandaag = () => nuKlok().datum
+const PROEFOPSLAG = PROEF
+  ? proefOpslag(browserKluis, {
+      vandaag,
+      offline: () => proefStand().offline || !navigator.onLine,
+      anderWasEerder: () => proefStand().anderWasEerder,
+    })
+  : null
+
+/** Maakt verbinding met de gedeelde opslag en houdt de gegevens bij. */
+function useGegevens(code: string | null, poging: number) {
+  const [stand, zet] = useState<{ opslag: Opslag; g: Gegevens } | null>(null)
+  const [fout, zetFout] = useState<VolgFout | null>(null)
+  useEffect(() => {
+    zet(null)
+    zetFout(null)
+    let stop = () => {}
+    let weg = false
+    const start = (opslag: Opslag) => {
+      if (weg) return
+      stop = opslag.volg((g) => (zetFout(null), zet({ opslag, g })), zetFout)
+    }
+    if (PROEFOPSLAG) start(PROEFOPSLAG)
+    // Los uitgeschreven, zodat het losse bestand dit deel niet meekrijgt.
+    else if (code && import.meta.env.MODE !== 'deel')
+      import('./opslag/verbinding').then(
+        (m) => start(m.verbind(code, { vandaag, offline: () => !navigator.onLine })),
+        () => !weg && zetFout('storing'),
+      )
+    return () => {
+      weg = true
+      stop()
+    }
+  }, [code, poging])
+  return { stand, fout }
+}
 
 // Binnengekomen met de familielink: bewaar de code op deze telefoon.
 const codeInAdres = leesCode(location.hash.startsWith('#f=') ? location.hash : '')
-if (codeInAdres) onthoud({ familiecode: codeInAdres })
+if (codeInAdres && !PROEF) onthoud({ familiecode: codeInAdres })
+// Tik je de familielink aan terwijl de app al open is, dan laadt de browser niet opnieuw.
+if (!PROEF)
+  window.addEventListener('hashchange', () => {
+    const code = leesCode(location.hash.startsWith('#f=') ? location.hash : '')
+    if (code) onthoud({ familiecode: code })
+  })
 
 function useNu(): Moment {
   const [nu, zet] = useState(nuKlok)
@@ -81,14 +120,16 @@ export function App() {
   const offline = useOffline()
   const weer = useWeer()
   const toestel = useToestel()
-  const [g, zetG] = useState<Gegevens | null>(null)
+  const [poging, zetPoging] = useState(0)
+  const { stand: bron, fout } = useGegevens(toestel.familiecode, poging)
+  const g = bron?.g, opslag = bron?.opslag
   const [deelt, zetDeelt] = useState<Boeking | null>(null)
   const [open, bekijk] = useState<string | null>(null)
   const [toast, zetToast] = useState<{ nr: number; tekst: string; ongedaan?: () => Promise<unknown> } | null>(null)
   const inhoud = useRef<HTMLElement>(null)
   const eerste = useRef(true)
 
-  useEffect(() => opslag.volg(zetG), [])
+  useEffect(() => bewaarCodeInAdres(PROEF ? null : toestel.familiecode), [toestel.familiecode])
 
   // Nieuw scherm: zet de lezer bij de titel. Niet bij het openen van de app.
   useEffect(() => {
@@ -109,20 +150,21 @@ export function App() {
   const deel = useCallback((b: Boeking) => void deelMet(b, () => zetDeelt(b)), [])
   const bezet = useMemo(() => (g ? actieve(g.agenda, nu.datum) : []), [g, nu.datum])
   const stand = useMemo<AppStand | null>(
-    () => g && { g, bezet, nu, opslag, offline, weer, meld, deel, bekijk },
-    [g, bezet, nu, offline, weer, meld, deel],
+    () => (g && opslag ? { g, bezet, nu, opslag, offline, weer, meld, deel, bekijk } : null),
+    [g, bezet, nu, opslag, offline, weer, meld, deel],
   )
-  if (!stand || !g) return <div className="app" />
+  const opnieuw = () => zetPoging((n) => n + 1)
+
+  if (route.scherm === 'familiecode' || (!PROEF && (!toestel.familiecode || fout === 'code')))
+    return (
+      <div className="app">
+        <main ref={inhoud} style={{ display: 'contents' }}><Familiecode key={fout} geweigerd={fout === 'code'} bij={opnieuw} /></main>
+      </div>
+    )
+  if (!stand || !g) return <div className="app"><Wachten offline={offline} storing={fout === 'storing'} opnieuw={opnieuw} /></div>
 
   const briefjes = g.post.filter((p) => !p.afOp).length
   const tab = TAB[route.scherm]
-
-  if (route.scherm === 'familiecode' || (!PROEF && !toestel.familiecode))
-    return (
-      <div className="app">
-        <main ref={inhoud} style={{ display: 'contents' }}><Familiecode /></main>
-      </div>
-    )
 
   return (
     <AppContext.Provider value={stand}>
@@ -130,7 +172,7 @@ export function App() {
         {PROEF && <p className="strook"><span><strong>Proefversie</strong>, alles blijft op deze telefoon</span></p>}
         {offline && (
           <p className="strook offline" role="status">
-            Je bent offline. Je ziet de laatst opgehaalde gegevens. Boeken kan weer zodra je verbinding hebt.
+            Je bent even offline. Je ziet hoe het er de laatste keer voor stond. Boeken kan weer zodra je internet hebt.
           </p>
         )}
         <main ref={inhoud} style={{ display: 'contents' }}>
@@ -154,7 +196,7 @@ export function App() {
                   onClick={() => {
                     const doe = toast.ongedaan!
                     zetToast(null)
-                    doe().then(() => meld('Ongedaan gemaakt.'), (e) => meld(foutTekst(e)))
+                    doe().then(() => meld('Teruggedraaid, niks aan de hand.'), (e) => meld(foutTekst(e)))
                   }}
                 >
                   Ongedaan maken

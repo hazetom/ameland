@@ -17,7 +17,7 @@ export function Caravan() {
     opslag.vinkBriefje(id, naarAf).then(
       () =>
         naarAf
-          ? meld('Briefje afgevinkt.', () => opslag.vinkBriefje(id, false))
+          ? meld('Mooi, dat is geregeld!', () => opslag.vinkBriefje(id, false))
           : meld('Het briefje ligt weer op het strand.'),
       (e) => meld(foutTekst(e)),
     )
@@ -31,7 +31,7 @@ export function Caravan() {
       <div className="caravan">
         <section>
           <h2 className="kop2">Flessenpost</h2>
-          <p className="onder">{open.length ? 'Van de vorige gasten. Geregeld? Vink het af.' : 'Briefjes voor de volgende gast.'}</p>
+          <p className="onder">{open.length ? 'Van je voorgangers. Geregeld? Vink het lekker af.' : 'Laat een briefje achter voor wie na jou komt.'}</p>
           {open.map((p) => (
             <label className="briefje" key={p.id}>
               <span className="rondje"><Icoon naam={p.soort} maat={23} dik={1.8} /></span>
@@ -41,8 +41,8 @@ export function Caravan() {
           ))}
           {!open.length && (
             <div className="leeg">
-              <p><strong>Geen flessenpost</strong></p>
-              <p>Alles is geregeld. Is er iets op of stuk? Laat het de volgende gast weten.</p>
+              <p><strong>Niks aangespoeld</strong></p>
+              <p>Alles is geregeld! Is er iets op of stuk, of heb je een goede tip? Laat het even weten.</p>
             </div>
           )}
           <button type="button" className="knop rand" onClick={() => ga({ scherm: 'briefje' })}>Stop een briefje in een fles</button>
@@ -60,7 +60,7 @@ export function Caravan() {
           <div>
             <h2><Icoon naam="vink" maat={22} dik={2.6} />Wel</h2>
             {g.inhoud.wel.map((p) => <p key={p.id}>{p.tekst}</p>)}
-            {!g.inhoud.wel.length && <p>Nog geen tips.</p>}
+            {!g.inhoud.wel.length && <p>Nog geen tips. Heb jij er een?</p>}
           </div>
           <div>
             <h2><Icoon naam="kruis" maat={22} dik={2.6} />Niet</h2>

@@ -17,7 +17,7 @@ export function BoekingVenster({ id, sluit }: { id: string; sluit: () => void })
   if (!b)
     return (
       <Venster titel="Deze boeking is er niet meer" sluit={sluit}>
-        <p>Iemand heeft hem net verwijderd, of de optie is verlopen. De dagen zijn weer vrij.</p>
+        <p>Iemand heeft hem net verwijderd, of de optie is verlopen. De dagen zijn weer vrij, dus wie weet iets voor jou?</p>
         <div className="stapel"><button type="button" className="knop rand" onClick={sluit}>Naar de kalender</button></div>
       </Venster>
     )
@@ -43,7 +43,7 @@ export function BoekingVenster({ id, sluit }: { id: string; sluit: () => void })
               if (vraag === 'aanpassen') {
                 sluit()
                 ga({ scherm: 'formulier', van: b.van, tot: b.tot, id: b.id })
-              } else void wijzig(() => opslag.verwijderBoeking(b.id), 'De boeking is verwijderd.', b)
+              } else void wijzig(() => opslag.verwijderBoeking(b.id), 'De boeking is verwijderd. De dagen zijn weer vrij.', b)
             }}
           >
             Ja, {vraag}
@@ -63,7 +63,7 @@ export function BoekingVenster({ id, sluit }: { id: string; sluit: () => void })
           <strong>Optie.</strong> Geldt t/m {dm(einde)}, {nogGeldig(nu.datum, einde)}.
         </p>
       )}
-      {voorbij && <p className="let-op" style={{ marginTop: 10 }}>Deze boeking is al geweest.</p>}
+      {voorbij && <p className="let-op" style={{ marginTop: 10 }}>Dit verblijf is alweer voorbij.</p>}
       <Fout>{fout}</Fout>
       {!voorbij && (
         <>
@@ -71,7 +71,7 @@ export function BoekingVenster({ id, sluit }: { id: string; sluit: () => void })
             <div className="stapel">
               <button
                 type="button" className="knop"
-                onClick={() => void wijzig(() => opslag.wijzigBoeking(b.id, { ...b, soort: 'definitief' }), 'De boeking is nu definitief.', b)}
+                onClick={() => void wijzig(() => opslag.wijzigBoeking(b.id, { ...b, soort: 'definitief' }), 'Top, de boeking is nu definitief!', b)}
               >
                 Maak definitief
               </button>

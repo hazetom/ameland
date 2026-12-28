@@ -131,12 +131,21 @@ describe('zon, openingstijden en vakanties', () => {
     expect(zonDeel('2027-07-01', 640)).toBeCloseTo(0.325, 1)
     expect(zonDeel('2027-07-01', 1400)).toBeNull()
   })
-  it('open op de camping', () => {
-    expect(openNu(nu).map((o) => o.tekst)).toEqual(['open tot 22.00', 'open tot 12.00', 'open tot 17.00'])
-    expect(openNu({ datum: nu.datum, min: 750 })[1]).toMatchObject({ open: false, tekst: 'open om 13.00' })
-    expect(openNu({ datum: nu.datum, min: 1350 })[0]).toMatchObject({ open: false, tekst: 'morgen om 8.00' })
-    expect(openNu({ datum: '2026-12-28', min: 640 })[2]).toMatchObject({ open: false, tekst: 'vanaf 1 april' })
-    expect(openNu({ datum: '2027-11-02', min: 640 })[2]).toMatchObject({ open: false, tekst: 'gesloten' })
+  it('wat er open is', () => {
+    const op = (naam: string, datum: string, min: number) => openNu({ datum, min }).find((o) => o.naam.startsWith(naam))
+    expect(openNu(nu).map((o) => o.tekst)).toEqual(['open tot 18.00', 'open tot 22.00', 'open tot 12.00', 'open tot 17.00'])
+    expect(op('Fietsverhuur', nu.datum, 750)).toMatchObject({ open: false, tekst: 'open om 13.00' })
+    expect(op('Supermarkt', nu.datum, 1350)).toMatchObject({ open: false, tekst: 'morgen om 8.00' })
+    expect(op('Receptie', '2026-12-28', 640)).toMatchObject({ open: false, tekst: 'vanaf 1 april' })
+    expect(op('Receptie', '2027-11-02', 640)).toMatchObject({ open: false, tekst: 'gesloten' })
+  })
+  it('de Jumbo is op zondag dicht', () => {
+    const jumbo = (datum: string, min: number) => openNu({ datum, min })[0]!.tekst
+    expect(jumbo('2027-07-03', 600)).toBe('open tot 17.00')
+    expect(jumbo('2027-07-03', 1100)).toBe('maandag om 8.30')
+    expect(jumbo('2027-07-04', 600)).toBe('morgen om 8.30')
+    expect(jumbo('2026-12-31', 600)).toBe('open tot 16.30')
+    expect(jumbo('2027-01-01', 600)).toBe('morgen om 8.30')
   })
   it('schoolvakanties', () => {
     expect([isVakantie('2027-07-09'), isVakantie('2027-07-10'), isVakantie('2027-09-05'), isVakantie('2027-09-06')])

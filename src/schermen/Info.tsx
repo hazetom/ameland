@@ -15,7 +15,7 @@ import { Venster } from '../onderdelen/Venster'
 import { onthoud, useToestel } from '../opslag/toestel'
 import { ga } from '../route'
 
-const ZAAK_ICOON: Record<string, IcoonNaam> = { 'Supermarkt op de camping': 'winkel', 'Fietsverhuur Kiewiet': 'fiets', Receptie: 'caravan' }
+const ZAAK_ICOON: Record<string, IcoonNaam> = { 'Supermarkt op de camping': 'winkel', 'Fietsverhuur Kiewiet': 'fiets', 'Receptie van de camping': 'caravan', 'Jumbo in Nes': 'winkel' }
 /** Vanaf deze dag is de verwachting minder zeker. */
 const ONZEKER_VANAF = 7
 
@@ -67,7 +67,7 @@ export function Info() {
           ))}
           {komend.length === 0 && (
             <div className="leeg" style={{ marginBottom: 8 }}>
-              <p>Er staan nog geen boekingen in de agenda.</p>
+              <p>De agenda is nog helemaal leeg. Boek jij als eerste?</p>
               <button type="button" className="knop rand" onClick={() => ga({ scherm: 'boeken' })}>Naar de kalender</button>
             </div>
           )}
@@ -81,11 +81,11 @@ const GeenWeer = ({ weer }: Pick<AppStand, 'weer'>) => (
   <div className="leeg" role="status">
     {weer.mislukt ? (
       <>
-        <p>Het weer is nu niet op te halen. Boten en getij kloppen gewoon.</p>
+        <p>Het weer laat even op zich wachten. De boten en het getij kloppen gewoon.</p>
         <button type="button" className="knop rand" onClick={weer.opnieuw}>Probeer opnieuw</button>
       </>
     ) : (
-      <p>Het weer wordt opgehaald.</p>
+      <p>Het weer komt eraan.</p>
     )}
   </div>
 )
@@ -106,7 +106,7 @@ function InfoNu({ schakel }: { schakel: React.ReactNode }) {
         <div className="weertekst">
           <div>
             <h1 className="kop1" tabIndex={-1}>{voluit(datum)}</h1>
-            <p>{weer ? `${weer.nu.tekst}, windkracht ${weer.nu.wind}` : w.mislukt ? 'Weer nu niet beschikbaar' : 'Weer wordt opgehaald'}</p>
+            <p>{weer ? `${weer.nu.tekst}, windkracht ${weer.nu.wind}` : w.mislukt ? 'Het weer lukt even niet' : 'Het weer komt eraan'}</p>
           </div>
           {weer && <strong>{weer.nu.temp}°</strong>}
         </div>
@@ -117,7 +117,7 @@ function InfoNu({ schakel }: { schakel: React.ReactNode }) {
           <Bootkaart richting="naarAmeland" titel="Naar Ameland" />
           <Bootkaart richting="naarHolwert" titel="Naar Holwert" />
           <p className="bron" style={{ margin: 0 }}>
-            {(isOnzeker(datum) || isOnzeker(plus(datum, 1))) && 'Rond deze feestdag kunnen de tijden anders zijn. '}
+            {(isOnzeker(datum) || isOnzeker(plus(datum, 1))) && 'Rond deze feestdag kan de boot anders varen. '}
             <a href={VERTREKOVERZICHT} target="_blank" rel="noopener">Actuele vertrektijden bij Wagenborg</a>
           </p>
         </section>
@@ -145,7 +145,7 @@ function InfoNu({ schakel }: { schakel: React.ReactNode }) {
           <WeerBron weer={w} />
         </section>
         <section>
-          <h2 className="kop2">Open op de camping</h2>
+          <h2 className="kop2">Wat is er open?</h2>
           <ul className="open">
             {stand.map((z) => (
               <li key={z.naam}>
@@ -160,11 +160,8 @@ function InfoNu({ schakel }: { schakel: React.ReactNode }) {
             ))}
           </ul>
           <p className="bron" style={{ marginTop: 14 }}>
-            Tijden nagekeken op {metJaar(OPENINGSTIJDEN_NAGEKEKEN)}.
-            {!OPENINGSTIJDEN_ZEKER && ` Voor ${JAAR} staan ze nog niet vast.`}
-          </p>
-          <p className="bron">
-            In Nes zit ook een Jumbo. <a href="https://www.openingstijden.nl/Jumbo/Nes/Hoge-Eggenweg-6/" target="_blank" rel="noopener">Bekijk de tijden van de Jumbo</a>
+            Nagekeken op {metJaar(OPENINGSTIJDEN_NAGEKEKEN)}.
+            {!OPENINGSTIJDEN_ZEKER && ` Op de camping kunnen de tijden voor ${JAAR} nog iets veranderen.`}
           </p>
         </section>
         {evenementen(datum).map((e) => (
@@ -189,8 +186,8 @@ const WeerBron = ({ weer: { weer, mislukt } }: Pick<AppStand, 'weer'>) => {
   return (
     <p className="bron">
       Weer: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo.com</a>
-      {oud && `. Dit is de laatst opgehaalde stand, van ${oud.toLocaleString('nl-NL', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' })}`}
-      {weer && weer.dagen.every((d) => d.datum < nu.datum) && '. Deze stand is te oud om te tonen'}
+      {oud && `. Dit is het weerbericht van ${oud.toLocaleString('nl-NL', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' })}`}
+      {weer && weer.dagen.every((d) => d.datum < nu.datum) && '. Het weerbericht is te oud om te laten zien'}
     </p>
   )
 }
@@ -202,7 +199,7 @@ function Bootkaart({ richting, titel }: { richting: Richting; titel: string }) {
     return (
       <div className="bootkaart">
         <h3>{titel}</h3>
-        <p>Voor vandaag kennen we de tijden niet. Kijk hieronder bij Wagenborg.</p>
+        <p>De tijden van vandaag hebben we niet. Kijk hieronder even bij Wagenborg.</p>
       </div>
     )
   const eind = 2 + 210 * Math.min(1, Math.max(0, b.voortgang))
@@ -221,7 +218,7 @@ function Bootkaart({ richting, titel }: { richting: Richting; titel: string }) {
       <div className="tijden">
         <span className="sub">Daarna</span>
         {b.daarna.map((t) => <span className="tijd" key={t}>{klok(t)}</span>)}
-        {!b.daarna.length && <span className="sub breed">dit is de laatste die dag</span>}
+        {!b.daarna.length && <span className="sub breed">de laatste van de dag</span>}
       </div>
       <div className="tijden">
         <span className="sub">Sneldienst</span>
@@ -238,7 +235,7 @@ function GetijNu() {
   const v = golf(datum, 358, 118, 27, 91)
   const eb = volgende(datum, min, 'eb'), vloed = volgende(datum, min, 'vloed')
   if (!v || !eb || !vloed)
-    return <div className="leeg"><p>Eb en vloed staan er alleen in tijdens het seizoen. De zon gaat vandaag om {klok(z.onder)} onder.</p></div>
+    return <div className="leeg"><p>Eb en vloed zie je hier in het seizoen weer. De zon gaat vandaag om {klok(z.onder)} onder.</p></div>
   const punten = [{ naam: 'Eb', s: eb }, { naam: 'Vloed', s: vloed }].sort((a, b) => a.s.min - b.s.min)
   const lab = (naam: string, m: number) => (m >= 1440 ? `${naam} morgen` : naam)
   return (
@@ -313,7 +310,7 @@ function VoorBoeking({ b, schakel, anders }: { b: Boeking; schakel: React.ReactN
             <div className="dagkop">
               <strong>{label(d)}</strong>
               <span>
-                {nu2 ? `${nu2.hoog}° en 's nachts ${nu2.laag}°` : teVer ? 'Weer volgt 16 dagen vooraf' : d < nu.datum ? 'Al geweest' : 'Weer niet beschikbaar'}
+                {nu2 ? `${nu2.hoog}° en 's nachts ${nu2.laag}°` : teVer ? 'Weer volgt 16 dagen vooraf' : d < nu.datum ? 'Al geweest' : 'Weer lukt even niet'}
               </span>
             </div>
             {v && (
@@ -351,7 +348,7 @@ function Reisdag({ titel, datum, richting }: { titel: string; datum: Datum; rich
   return (
     <div className="bootkaart reisdag">
       <h3>{titel}</h3>
-      {!isBekend(datum) && <p>Voor deze dag zijn de tijden nog niet bekend.</p>}
+      {!isBekend(datum) && <p>De tijden van deze dag weten we nog niet.</p>}
       <div className="tijden">
         {afvaarten(datum, richting, 'boot').map((t) => <span className="tijd" key={t}>{klok(t)}</span>)}
       </div>
@@ -359,7 +356,7 @@ function Reisdag({ titel, datum, richting }: { titel: string; datum: Datum; rich
       {snel.length > 0 && (
         <div className="tijden">{snel.map((t) => <span className="tijd snel" key={t}>{klok(t)}</span>)}</div>
       )}
-      {isOnzeker(datum) && <p className="sub">Op {dm(datum)} kan de feestdagregeling gelden. Kijk het na bij Wagenborg.</p>}
+      {isOnzeker(datum) && <p className="sub">Rond {dm(datum)} kan de boot anders varen door de feestdag. Kijk het even na bij Wagenborg.</p>}
     </div>
   )
 }

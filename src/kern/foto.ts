@@ -1,6 +1,7 @@
 export const FOTO_MAX = 1400
 export const FOTO_BYTES = 300_000
 const KLEIN_MAX = 480
+const KLEIN_BYTES = 60_000
 
 /** Verkleint in verhouding tot de langste kant past. Vergroot nooit. */
 export function passend(b: number, h: number, max: number): { b: number; h: number } {
@@ -37,7 +38,12 @@ export async function verklein(bestand: Blob): Promise<{ groot: string; klein: s
         groot = teken(bron, max, k)
         if (bytes(groot) <= FOTO_BYTES) break zoek
       }
-    return { groot, klein: teken(bron, KLEIN_MAX, 0.6) }
+    let klein = ''
+    for (const k of [0.6, 0.45, 0.3]) {
+      klein = teken(bron, KLEIN_MAX, k)
+      if (bytes(klein) <= KLEIN_BYTES) break
+    }
+    return { groot, klein }
   } finally {
     bron.close()
   }

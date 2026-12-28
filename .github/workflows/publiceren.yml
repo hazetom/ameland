@@ -28,8 +28,23 @@ jobs:
         with:
           path: dist
 
+  regels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: npm ci
+      - run: npm run test:regels
+
   online:
-    needs: bouwen
+    needs: [bouwen, regels]
     runs-on: ubuntu-latest
     permissions:
       pages: write

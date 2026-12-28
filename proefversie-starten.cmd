@@ -9,7 +9,7 @@ echo Je browser gaat zo vanzelf open. Laat dit venster open zolang je kijkt.
 echo Klaar? Sluit dit venster.
 echo.
 if not exist node_modules call npm install
-call npm run dev -- --open
+call npm run proef -- --open
 pause
 exit /b
 :open

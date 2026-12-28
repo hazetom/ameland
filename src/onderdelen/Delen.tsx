@@ -26,7 +26,7 @@ export function DeelVenster({ b, sluit }: { b: Boeking; sluit: () => void }) {
   return (
     <Venster titel="Deel je boeking" sluit={sluit}>
       <p className="ballon">{tekst}</p>
-      <p style={{ marginTop: 14 }}>Je kiest zelf naar wie of welke groep het gaat.</p>
+      <p style={{ marginTop: 14 }}>Vertel het rond! Je kiest zelf wie het krijgt.</p>
       <div className="stapel">
         <a className="knop" href={whatsapp(tekst)} target="_blank" rel="noopener" onClick={sluit}><Icoon naam="praat" />Kies iemand in WhatsApp</a>
         <button
@@ -43,7 +43,7 @@ export function DeelVenster({ b, sluit }: { b: Boeking; sluit: () => void }) {
         </button>
       </div>
       <p role="status" className="sub" style={{ marginTop: 10 }}>
-        {stand === 'ja' && 'Plak de tekst in elke app die je wilt.'}
+        {stand === 'ja' && 'Gelukt! Plak de tekst waar je maar wilt.'}
         {stand === 'nee' && 'Kopiëren lukt hier niet. Houd je vinger op de tekst om hem te selecteren.'}
       </p>
     </Venster>

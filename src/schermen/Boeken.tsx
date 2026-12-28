@@ -39,7 +39,7 @@ function Stand() {
             ? 'Vandaag vrij'
             : nu.datum < SEIZOEN.van
               ? `Open vanaf ${dm(SEIZOEN.van)}`
-              : 'Dit seizoen is voorbij'}
+              : 'Tot volgend seizoen!'}
       </strong>
     </span>
   )
@@ -61,7 +61,7 @@ export function Boeken() {
   useEffect(() => {
     if (nogGoed) return
     pas({ van: null, tot: null })
-    zetTip('Die dagen zijn net bezet geraakt. Kies andere dagen.')
+    zetTip('Ai, die dagen zijn net weggekaapt. Kies even andere dagen.')
   }, [nogGoed])
 
   const { van, tot } = nogGoed ? k : { van: null, tot: null }
@@ -69,8 +69,8 @@ export function Boeken() {
     if (van && !tot && isVrij(bezet, van, d, nu.datum)) return pas({ tot: d })
     const ander = opNacht(bezet, d)
     if (ander) return bekijk(ander.id)
-    if (d < SEIZOEN.van || d >= SEIZOEN.tot) return zetTip(`Boeken kan van ${dm(SEIZOEN.van)} t/m ${dm(SEIZOEN.tot)}.`)
-    if (d < nu.datum) return zetTip('Die dag is al geweest.')
+    if (d < SEIZOEN.van || d >= SEIZOEN.tot) return zetTip(`Dan is de camping dicht. Boeken kan van ${dm(SEIZOEN.van)} t/m ${dm(SEIZOEN.tot)}.`)
+    if (d < nu.datum) return zetTip('Die dag is al voorbij.')
     pas({ van: d, tot: null })
   }
   const naarFormulier = (a: Datum, b: Datum) => ga({ scherm: 'formulier', van: a, tot: b })
@@ -159,7 +159,7 @@ export function Boeken() {
             <button type="button" className="knop" onClick={() => naarFormulier(van, tot)}>Boek</button>
           </>
         ) : (
-          <p role="status">{tip ?? (van ? 'Tik nu je vertrekdag aan' : 'Tik je aankomstdag aan')}</p>
+          <p role="status">{tip ?? (van ? 'Gezellig! En wanneer ga je weer?' : 'Wanneer kom je? Tik de dag aan')}</p>
         )}
       </div>
     </>

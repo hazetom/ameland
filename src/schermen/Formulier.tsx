@@ -54,7 +54,7 @@ export function Formulier({ route }: { route: Extract<Route, { scherm: 'formulie
         await opslag.wijzigBoeking(oud.id, n)
         wisKeuze(van.slice(0, 7))
         ga({ scherm: 'boeken' })
-        meld('De boeking is aangepast.', () => opslag.zetBoekingTerug(oud))
+        meld('Gelukt, de boeking is aangepast.', () => opslag.zetBoekingTerug(oud))
       } else {
         const b = await opslag.boek(n)
         onthoud((t) => ({ naam: naam.trim(), mijn: [...t.mijn, b.id], infoKeuze: b.id }))
@@ -115,20 +115,20 @@ export function Formulier({ route }: { route: Extract<Route, { scherm: 'formulie
               <button type="button" className="keus" aria-pressed={!optie} onClick={() => zetOptie(false)}>
                 <span className="zee"><Icoon naam="vink" dik={2.4} /></span>
                 <strong>Definitief</strong>
-                <span className="sub">Staat vast in de agenda</span>
+                <span className="sub">Wij komen zeker!</span>
               </button>
               <button type="button" className="keus" aria-pressed={optie} disabled={!magOptie} onClick={() => zetOptie(true)}>
                 <span className="zee"><Icoon naam="klok" /></span>
                 <strong>Optie</strong>
-                <span className="sub">{magOptie ? 'Vervalt vanzelf' : 'Kan niet als je vandaag al komt'}</span>
+                <span className="sub">{magOptie ? 'Nog even overleggen' : 'Kan niet als je vandaag al komt'}</span>
               </button>
             </div>
             {optie && (
               <p role="note" className="let-op" style={{ marginTop: 10 }}>
                 <strong>Let op.</strong>{' '}
                 {einde === plus(van, -1)
-                  ? `Hij verdwijnt automatisch op ${dm(einde)}, de dag voor aankomst.`
-                  : `Hij verdwijnt na ${OPTIE_DAGEN} dagen automatisch uit de agenda, op ${dm(einde)}.`}
+                  ? `Je optie verdwijnt vanzelf op ${dm(einde)}, de dag voor aankomst. Weet je het zeker? Maak hem dan definitief.`
+                  : `Je optie blijft ${OPTIE_DAGEN} dagen staan en verdwijnt vanzelf op ${dm(einde)}. Weet je het zeker? Maak hem dan definitief.`}
               </p>
             )}
           </div>
@@ -150,7 +150,7 @@ export function Formulier({ route }: { route: Extract<Route, { scherm: 'formulie
           )}
           {fout !== null && (
             <div className="let-op" role="alert">
-              <strong>Het is niet gelukt.</strong> {foutTekst(fout)}
+              <strong>Dat lukte niet.</strong> {foutTekst(fout)}
               {fout instanceof AgendaFout && fout.soort !== 'offline' && (
                 <button type="button" className="knop rand" onClick={() => ga({ scherm: 'boeken' })}>Naar de kalender</button>
               )}

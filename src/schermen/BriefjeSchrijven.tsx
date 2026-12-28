@@ -23,7 +23,7 @@ export function BriefjeSchrijven() {
       await opslag.schrijfBriefje({ soort, tekst, naam })
       onthoud({ naam: naam.trim() })
       ga({ scherm: 'caravan' }, true)
-      meld('Je briefje ligt op het strand.')
+      meld('Plons! Je briefje ligt op het strand.')
     } catch (e) {
       zetFout(foutTekst(e))
     }
@@ -45,12 +45,12 @@ export function BriefjeSchrijven() {
             </div>
           </div>
           <div>
-            <label className="vraag" htmlFor="tekst">Wat moet de volgende gast weten?</label>
+            <label className="vraag" htmlFor="tekst">Wat wil je de volgende gast vertellen?</label>
             <textarea
               id="tekst" className="invoer" value={tekst} maxLength={TEKST_MAX} aria-invalid={mist === 'tekst'}
               aria-describedby={mist === 'tekst' ? 'tekst-fout' : undefined} onChange={(e) => zetTekst(e.target.value)}
             />
-            {mist === 'tekst' && <Fout id="tekst-fout">Schrijf hier wat je kwijt wilt.</Fout>}
+            {mist === 'tekst' && <Fout id="tekst-fout">Je briefje is nog leeg. Schrijf er even iets op.</Fout>}
           </div>
           <NaamVeld vraag="Van wie is het?" naam={naam} zet={zetNaam} fout={mist === 'naam'} />
           <Fout>{fout}</Fout>

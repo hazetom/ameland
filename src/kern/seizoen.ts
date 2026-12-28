@@ -1,5 +1,5 @@
 import { EVENEMENTEN, OPENINGSTIJDEN, SEIZOEN, VAKANTIES } from './gegevens'
-import { type Datum, dm, klok, maand, minuten, type Moment, plus } from './datum'
+import { type Datum, dm, klok, maand, minuten, type Moment, plus, wd, wdLang } from './datum'
 
 const REGIOS = ['noord', 'midden', 'zuid'] as const
 
@@ -35,7 +35,7 @@ export interface OpenStand {
 export const OPENINGSTIJDEN_ZEKER = !OPENINGSTIJDEN.some((z) => z.status.includes('nog controleren'))
 
 const blokkenOp = (zaak: (typeof OPENINGSTIJDEN)[number], d: Datum): [number, number][] =>
-  (zaak.perioden.find((p) => d >= p.van && d <= p.tot)?.blokken ?? []).map((b) => [
+  (zaak.perioden.find((p) => d >= p.van && d <= p.tot && (!p.dagen || p.dagen.includes(wd(d))))?.blokken ?? []).map((b) => [
     minuten(b[0]!),
     minuten(b[1]!),
   ])
@@ -45,8 +45,9 @@ export function openNu({ datum, min }: Moment): OpenStand[] {
     const blokken = blokkenOp(zaak, datum)
     const nu = blokken.find(([a, b]) => min >= a && min < b)
     const straks = blokken.find(([a]) => a > min)
-    const morgen = blokkenOp(zaak, plus(datum, 1))[0]
-    const opent = zaak.perioden.map((p) => p.van).filter((v) => v > datum).sort()[0]
+    // De eerstvolgende dag deze week waarop hij opengaat, en anders het begin van het seizoen.
+    const over = [1, 2, 3, 4, 5, 6].find((n) => blokkenOp(zaak, plus(datum, n)).length)
+    const opent = zaak.perioden.filter((p) => p.blokken.length).map((p) => p.van).filter((v) => v > datum).sort()[0]
     return {
       naam: zaak.naam,
       open: !!nu,
@@ -54,8 +55,8 @@ export function openNu({ datum, min }: Moment): OpenStand[] {
         ? `open tot ${klok(nu[1])}`
         : straks
           ? `open om ${klok(straks[0])}`
-          : morgen
-            ? `morgen om ${klok(morgen[0])}`
+          : over
+            ? `${over === 1 ? 'morgen' : wdLang(plus(datum, over))} om ${klok(blokkenOp(zaak, plus(datum, over))[0]![0])}`
             : opent
               ? `vanaf ${dm(opent)}`
               : 'gesloten',

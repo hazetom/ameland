@@ -28,12 +28,12 @@ export const useApp = (): AppStand => useContext(AppContext)!
 export function foutTekst(e: unknown): string {
   if (e instanceof AgendaFout)
     return {
-      bezet: 'Deze dagen zijn net door iemand anders geboekt. Kies andere dagen.',
-      weg: 'Deze boeking is er niet meer. Kijk in de kalender hoe het er nu voor staat.',
-      offline: 'Je bent offline. Probeer het opnieuw zodra je verbinding hebt.',
-      ongeldig: 'Dit kan niet. Kijk de dagen en de tekst nog eens na.',
+      bezet: 'Ai, deze dagen zijn net door iemand anders geboekt. Prik even andere dagen.',
+      weg: 'Hé, deze boeking is er niet meer. Kijk even in de kalender hoe het er nu voor staat.',
+      offline: 'Je bent even offline. Probeer het opnieuw zodra je weer internet hebt.',
+      ongeldig: 'Hier klopt iets niet. Kijk de dagen en de tekst nog even na.',
     }[e.soort]
-  return 'Er ging iets mis. Probeer het zo nog een keer.'
+  return 'Oeps, er ging iets mis. Probeer het zo nog een keer.'
 }
 
 export interface WeerStand {

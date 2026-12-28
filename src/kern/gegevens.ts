@@ -7,7 +7,12 @@ import type { Datum } from './datum'
 export const JAAR = 2027
 export const SEIZOEN: { van: Datum; tot: Datum } = seizoen.seizoen
 export const VAKANTIES = seizoen.schoolvakanties.lijst
-export const OPENINGSTIJDEN = seizoen.openingstijden
+export const OPENINGSTIJDEN = seizoen.openingstijden as {
+  naam: string
+  status: string
+  /** De eerste periode die bij een dag past, telt. Zonder dagen geldt hij elke dag. */
+  perioden: { van: Datum; tot: Datum; dagen?: string[]; blokken: string[][] }[]
+}[]
 export const OPENINGSTIJDEN_NAGEKEKEN: Datum = seizoen.openingstijdenNagekeken
 export const EVENEMENTEN = seizoen.evenementen
 export const AGENDA_LINK = seizoen.agendaLink

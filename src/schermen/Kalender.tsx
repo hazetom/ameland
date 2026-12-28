@@ -146,7 +146,7 @@ export function Kalender({ maand, naarMaand, van, tot, kies, verborgen, schakel 
           )
         })}
         <p className="uitleg">
-          {vakantieTekst(maand) ? <><i />{vakantieTekst(maand)}</> : 'Geen schoolvakantie deze maand'}
+          {vakantieTekst(maand) ? <><i />{vakantieTekst(maand)}</> : 'Geen schoolvakantie, lekker rustig'}
         </p>
         {opties.map((b) => (
           <p className="uitleg" key={b.id}>

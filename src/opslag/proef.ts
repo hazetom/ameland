@@ -61,6 +61,7 @@ export function proefOpslag(kluis: Kluis, stand: Proefstand): Opslag {
         stop()
       }
     },
+    toonFotos() {},
     async boek(n: NieuweBoeking) {
       const id = nieuwId()
       if (stand.anderWasEerder?.())

@@ -31,7 +31,7 @@ export function NaamVeld({ vraag, naam, zet, fout, id = 'naam' }: { vraag: strin
           onChange={(e) => zet(e.target.value)}
         />
       </div>
-      {fout && <Fout id={`${id}-fout`}>Vul hier een naam in.</Fout>}
+      {fout && <Fout id={`${id}-fout`}>Vul nog even een naam in.</Fout>}
     </div>
   )
 }

@@ -27,7 +27,7 @@ export function FotoToevoegen() {
     try {
       zetFoto(await verklein(bestand))
     } catch {
-      zetFout('Deze foto kan niet worden geopend. Kies een andere foto.')
+      zetFout('Deze foto wil niet open. Probeer even een andere.')
     }
     zetBezig(null)
   }
@@ -35,12 +35,12 @@ export function FotoToevoegen() {
     const leeg = !foto ? 'foto' : !zin.trim() ? 'zin' : !naam.trim() ? 'naam' : null
     zetMist(leeg)
     if (leeg || !foto) return document.getElementById(leeg!)?.focus()
-    zetBezig('De foto wordt opgeslagen')
+    zetBezig('Je foto gaat het boek in')
     try {
       await opslag.plaatsFoto({ ...foto, ...maat, zin, naam })
       onthoud({ naam: naam.trim() })
       ga({ scherm: 'gastenboek' }, true)
-      meld('Je foto staat in het gastenboek.')
+      meld('Leuk! Je foto staat in het gastenboek.')
     } catch (e) {
       zetFout(foutTekst(e))
       zetBezig(null)
@@ -74,15 +74,15 @@ export function FotoToevoegen() {
             </div>
             {invoer(kies, false)}
             {invoer(maak, true)}
-            {mist === 'foto' && <Fout>Kies eerst een foto.</Fout>}
+            {mist === 'foto' && <Fout>Je bent de foto nog vergeten.</Fout>}
           </div>
           <div>
-            <label className="vraag" htmlFor="zin">Eén zin erbij</label>
+            <label className="vraag" htmlFor="zin">Schrijf er iets leuks bij</label>
             <input
               id="zin" className="invoer" type="text" value={zin} maxLength={TEKST_MAX} autoComplete="off" aria-invalid={mist === 'zin'}
               aria-describedby={mist === 'zin' ? 'zin-fout' : undefined} onChange={(e) => zetZin(e.target.value)}
             />
-            {mist === 'zin' && <Fout id="zin-fout">Schrijf er een korte zin bij.</Fout>}
+            {mist === 'zin' && <Fout id="zin-fout">Schrijf er nog even iets bij.</Fout>}
           </div>
           <NaamVeld vraag="Van wie is de foto?" naam={naam} zet={zetNaam} fout={mist === 'naam'} />
           <Fout>{fout}</Fout>

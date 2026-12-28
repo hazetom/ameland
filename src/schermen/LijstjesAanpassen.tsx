@@ -24,7 +24,7 @@ export function LijstjesAanpassen() {
     try {
       await opslag.bewaarInhoud(schoon)
       ga({ scherm: 'caravan' }, true)
-      meld('De lijstjes zijn aangepast.', () => opslag.bewaarInhoud(oud))
+      meld('Gelukt, de lijstjes zijn aangepast.', () => opslag.bewaarInhoud(oud))
     } catch (e) {
       zetFout(foutTekst(e))
     }
@@ -34,7 +34,7 @@ export function LijstjesAanpassen() {
       <Titelbalk titel="Lijstjes aanpassen" naar="de caravan" terug={{ scherm: 'caravan' }} />
       <div className="rol">
         <form className="formulier" onSubmit={(e) => (e.preventDefault(), void klaar())}>
-          <p>Wat je hier verandert, ziet iedereen in de familie.</p>
+          <p>Klopt er iets niet meer? Pas het gerust aan. De hele familie ziet het meteen.</p>
           {GROEPEN.map(([k, titel]) => (
             <section key={k}>
               <h2>{titel}</h2>

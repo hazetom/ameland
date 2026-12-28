@@ -24,7 +24,7 @@ export interface Inhoud {
   niet: Punt[]
 }
 /** Staat altijd vast bij Niet. */
-export const HONDEN = 'Honden meenemen, dat mag niet op de camping'
+export const HONDEN = 'Honden meenemen. Hoe lief ook, ze mogen niet op de camping'
 
 export interface Bericht {
   id: string
@@ -46,12 +46,14 @@ export interface Gegevens {
   gastenboek: Bericht[]
 }
 
-/**
- * Waar de gedeelde gegevens staan. In de proefversie is dat de browser zelf,
- * in de echte app wordt dat Firestore.
- */
+/** 'code': de familiecode klopt niet. 'storing': de gegevens zijn niet op te halen. */
+export type VolgFout = 'code' | 'storing'
+
+/** Waar de gedeelde gegevens staan: Firestore (wolk.ts), of in de proefversie de browser zelf (proef.ts). */
 export interface Opslag {
-  volg(luister: (g: Gegevens) => void): () => void
+  volg(luister: (g: Gegevens) => void, mislukt?: (f: VolgFout) => void): () => void
+  /** Haalt zoveel foto's van het gastenboek op, en een meer als die er is. */
+  toonFotos(aantal: number): void
   boek(n: NieuweBoeking): Promise<Boeking>
   wijzigBoeking(id: string, n: NieuweBoeking): Promise<Boeking>
   verwijderBoeking(id: string): Promise<void>

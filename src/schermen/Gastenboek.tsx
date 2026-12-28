@@ -9,24 +9,24 @@ import { ga } from '../route'
 const PER_KEER = 10
 
 export function Gastenboek() {
-  const { g } = useApp()
+  const { g, opslag } = useApp()
   const [aantal, zetAantal] = useState(PER_KEER)
   return (
     <div className="rol">
       <div className="gastkop">
         <h1 className="kop1" tabIndex={-1}>Gastenboek</h1>
-        <p>Eén foto, één zin. Meer hoeft niet.</p>
+        <p>Hé, laat een leuke foto en een berichtje achter! Zo kan iedereen een beetje meegenieten.</p>
         <button type="button" className="knop" onClick={() => ga({ scherm: 'foto' })}><Icoon naam="camera" />Voeg jouw foto toe</button>
       </div>
       <div className="berichten">
         {g.gastenboek.slice(0, aantal).map((b) => <Foto key={b.id} b={b} />)}
         {g.gastenboek.length > aantal && (
-          <button type="button" className="knop rand" onClick={() => zetAantal(aantal + PER_KEER)}>Laat meer zien</button>
+          <button type="button" className="knop rand" onClick={() => (zetAantal(aantal + PER_KEER), opslag.toonFotos(aantal + PER_KEER))}>Laat meer zien</button>
         )}
         {!g.gastenboek.length && (
           <div className="leeg">
             <p><strong>Het gastenboek is nog leeg</strong></p>
-            <p>Ben jij de eerste? Zet er een foto in van de caravan, het strand of jullie zelf.</p>
+            <p>Wie trapt af? Het strand, de caravan of een gek hoofd, alles mag.</p>
           </div>
         )}
       </div>

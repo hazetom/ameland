@@ -1,0 +1,37 @@
+{
+  "bron": "https://wpd.nl/assets/b39e9a52-5be4-43b5-8685-d45e34ab551b.pdf",
+  "gecontroleerd": "2026-12-28",
+  "geldigVan": "2027-01-05",
+  "geldigTot": "2028-01-10",
+  "actueel": "https://wpd.nl/en/ameland/departure-overview",
+  "toelichting": "Minimale dienstregeling. Regels gelden per dagsoort en periode en tellen bij elkaar op. Bij de sneldienst geldt de periode alleen voor de laatste vaart van de dag, de rest vaart het hele jaar. Feestdagen volgen de zondag. Wagenborg legt in de pdf niet uit welke dagen feestdagen zijn: controleer Goede Vrijdag, 27 april en 5 mei op het actuele vertrekoverzicht.",
+  "vaartijdMinuten": { "boot": 50, "sneldienst": 25 },
+  "feestdagenAlsZondag": ["2027-03-29", "2027-05-06", "2027-05-16", "2027-05-17", "2027-12-25", "2028-01-01"],
+  "feestdagenNogTeControleren": ["2027-03-26", "2027-04-27", "2027-05-05"],
+  "naarAmeland": [
+    { "dienst": "boot", "dagen": ["ma", "di", "wo", "do", "vr"], "tijden": ["07:15", "09:45", "12:15", "14:45", "17:15"] },
+    { "dienst": "boot", "dagen": ["ma", "di", "wo", "do", "vr"], "nietOp": ["2027-12-06", "2027-12-07"], "tijden": ["19:45"] },
+    { "dienst": "boot", "dagen": ["za", "zo", "feestdag"], "tijden": ["09:45", "12:15", "14:45", "17:15", "19:45"] },
+    { "dienst": "boot", "dagen": ["za"], "van": "2027-04-01", "tot": "2027-10-31", "tijden": ["07:15"] },
+    { "dienst": "sneldienst", "dagen": ["ma", "di", "wo", "do"], "tijden": ["07:00", "08:00", "10:15", "13:15", "16:15", "17:45"] },
+    { "dienst": "sneldienst", "dagen": ["ma", "di", "wo", "do"], "nietOp": ["2027-12-06", "2027-12-07"], "tijden": ["19:15"] },
+    { "dienst": "sneldienst", "dagen": ["ma", "di", "wo", "do"], "van": "2027-07-01", "tot": "2027-08-31", "tijden": ["20:30"] },
+    { "dienst": "sneldienst", "dagen": ["vr"], "tijden": ["07:00", "08:00", "10:15", "13:15", "16:15", "17:45", "19:15"] },
+    { "dienst": "sneldienst", "dagen": ["vr"], "van": "2027-04-01", "tot": "2027-10-31", "tijden": ["20:30"] },
+    { "dienst": "sneldienst", "dagen": ["za", "zo", "feestdag"], "tijden": ["08:00", "10:15", "13:15", "17:45", "19:15"] },
+    { "dienst": "sneldienst", "dagen": ["za", "zo", "feestdag"], "van": "2027-07-01", "tot": "2027-08-31", "tijden": ["20:30"] }
+  ],
+  "naarHolwert": [
+    { "dienst": "boot", "dagen": ["ma", "di", "wo", "do", "vr"], "tijden": ["06:00", "08:30", "11:00", "13:30", "16:00"] },
+    { "dienst": "boot", "dagen": ["ma", "di", "wo", "do", "vr"], "nietOp": ["2027-12-06", "2027-12-07"], "tijden": ["18:30"] },
+    { "dienst": "boot", "dagen": ["za", "zo", "feestdag"], "tijden": ["08:30", "11:00", "13:30", "16:00", "18:30"] },
+    { "dienst": "boot", "dagen": ["za"], "van": "2027-04-01", "tot": "2027-10-31", "tijden": ["06:00"] },
+    { "dienst": "sneldienst", "dagen": ["ma", "di", "wo", "do"], "tijden": ["06:30", "07:30", "09:00", "12:30", "15:30", "17:00"] },
+    { "dienst": "sneldienst", "dagen": ["ma", "di", "wo", "do"], "nietOp": ["2027-12-06", "2027-12-07"], "tijden": ["18:45"] },
+    { "dienst": "sneldienst", "dagen": ["ma", "di", "wo", "do"], "van": "2027-07-01", "tot": "2027-08-31", "tijden": ["20:00"] },
+    { "dienst": "sneldienst", "dagen": ["vr"], "tijden": ["06:30", "07:30", "09:00", "12:30", "15:30", "17:00", "18:45"] },
+    { "dienst": "sneldienst", "dagen": ["vr"], "van": "2027-04-01", "tot": "2027-10-31", "tijden": ["20:00"] },
+    { "dienst": "sneldienst", "dagen": ["za", "zo", "feestdag"], "tijden": ["07:30", "09:00", "12:30", "17:00", "18:45"] },
+    { "dienst": "sneldienst", "dagen": ["za", "zo", "feestdag"], "van": "2027-07-01", "tot": "2027-08-31", "tijden": ["20:00"] }
+  ]
+}

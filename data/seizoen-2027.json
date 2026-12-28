@@ -1,0 +1,29 @@
+{
+  "seizoen": { "van": "2027-04-01", "tot": "2027-10-31", "bron": "https://www.campingduinoordameland.nl/jaarplaatsen" },
+  "schoolvakanties": {
+    "bron": "https://www.rijksoverheid.nl/onderwerpen/schoolvakanties/overzicht-schoolvakanties-per-schooljaar/overzicht-schoolvakanties-2026-2027",
+    "lijst": [
+      { "naam": "Meivakantie", "noord": ["2027-04-24", "2027-05-02"], "midden": ["2027-04-24", "2027-05-02"], "zuid": ["2027-04-24", "2027-05-02"], "tekst": "Meivakantie 24 april t/m 2 mei" },
+      { "naam": "Zomervakantie", "noord": ["2027-07-10", "2027-08-22"], "midden": ["2027-07-17", "2027-08-29"], "zuid": ["2027-07-24", "2027-09-05"], "tekst": "Zomervakantie: Noord 10, Midden 17, Zuid 24 juli" },
+      { "naam": "Herfstvakantie", "noord": ["2027-10-16", "2027-10-24"], "midden": ["2027-10-16", "2027-10-24"], "zuid": ["2027-10-23", "2027-10-31"], "tekst": "Herfstvakantie: vanaf 16 oktober, Zuid 23 oktober" }
+    ]
+  },
+  "openingstijdenNagekeken": "2026-12-28",
+  "openingstijden": [
+    { "naam": "Supermarkt op de camping", "status": "tijden van 2026, voor 2027 nog controleren", "bron": "https://www.supermarkt-ameland.nl/", "perioden": [
+      { "van": "2027-03-25", "tot": "2027-05-05", "blokken": [["08:00", "20:00"]] },
+      { "van": "2027-05-06", "tot": "2027-08-31", "blokken": [["08:00", "22:00"]] },
+      { "van": "2027-09-01", "tot": "2027-10-31", "blokken": [["08:00", "20:00"]] } ] },
+    { "naam": "Fietsverhuur Kiewiet", "status": "jaartal staat niet bij de bron, nog controleren", "bron": "https://fietsenopameland.nl/verhuurpunten.php", "perioden": [
+      { "van": "2027-03-30", "tot": "2027-09-19", "blokken": [["09:00", "12:00"], ["13:00", "18:00"]] } ] },
+    { "naam": "Receptie", "status": "een andere pagina noemt 8.30 uur, nog controleren", "bron": "https://www.campingduinoordameland.com/frequently-asked-questions", "perioden": [
+      { "van": "2027-04-01", "tot": "2027-10-31", "blokken": [["09:00", "17:00"]] } ] }
+  ],
+  "evenementen": [
+    { "naam": "Beach Rugby Festival", "tekst": "Begin juni op het strand", "van": null, "tot": null, "maand": 6 },
+    { "naam": "Rondje Ameland", "tekst": "Wandeltocht over het eiland, in juni", "van": null, "tot": null, "maand": 6 },
+    { "naam": "MadNes Festival", "tekst": "Begin juli op het strand van Nes", "van": null, "tot": null, "maand": 7 },
+    { "naam": "Rôggefeest", "tekst": "In augustus in Nes", "van": null, "tot": null, "maand": 8 }
+  ],
+  "agendaLink": "https://www.vvvameland.nl/agenda"
+}

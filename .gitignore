@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.env*
+.firebase/
+*.log
+
+# Blijft op de pc, komt niet in de openbare repository
+GEHEIM*
+OPDRACHT.md
+INSTELLEN.md
+ontwerp/
+Gemini_Generated_Image_*
+
+# De proefversie als los bestand
+dist-deel/
+
+# Alleen de foto bovenin de app gaat mee, de andere blijven op de pc
+fotos/*
+!fotos/hero.jpg
+
+# Instellingen van het programma op deze pc
+.claude/

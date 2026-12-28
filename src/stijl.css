@@ -26,8 +26,11 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Geen vh of dvh: als app op het beginscherm telt Chrome op Android daar de adresbalk bij op,
+   en dan valt het menu achter de knoppen van de telefoon. */
+html, body, #app { height: 100%; }
 body {
-  margin: 0;
+  margin: 0; overflow: hidden;
   background: var(--mist);
   color: var(--inkt);
   font: 400 16px/1.4 'Hanken Grotesk Variable', sans-serif;
@@ -52,7 +55,7 @@ h1:focus, dialog h2:focus { outline: none; }
 
 /* Raamwerk */
 .app {
-  position: relative; width: 100%; max-width: 430px; height: 100vh; height: 100dvh; margin: 0 auto;
+  position: relative; width: 100%; max-width: 430px; height: 100%; margin: 0 auto;
   background: #fff; display: flex; flex-direction: column; overflow: hidden;
 }
 .rol { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; }
@@ -344,7 +347,7 @@ textarea.invoer { height: auto; min-height: 104px; padding: 12px 14px; line-heig
 
 /* Vensters */
 dialog {
-  position: fixed; inset: 0; width: calc(100% - 20px); max-width: 410px; max-height: calc(100dvh - 86px);
+  position: fixed; inset: 0; width: calc(100% - 20px); max-width: 410px; max-height: calc(100% - 86px);
   margin: 66px auto 0; border: 0; border-radius: 20px; padding: 14px 16px 16px; background: #fff; color: var(--inkt);
   overflow-y: auto; overscroll-behavior: contain;
 }
